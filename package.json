@@ -28,7 +28,7 @@
         "dev": "vite",
         "build": "tsc -b && vite build",
         "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
-        "test:local": "bash scripts/test-local.sh",
+        "test:local": "node scripts/test-local.mjs",
         "prepublishOnly": "npm run build:lib",
         "lint": "oxlint",
         "preview": "vite preview",
