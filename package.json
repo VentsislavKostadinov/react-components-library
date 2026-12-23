@@ -1,0 +1,81 @@
+{
+    "name": "@ventsislavkostadinov/react-components-library",
+    "version": "0.1.0",
+    "description": "Reusable React components built on Material UI",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/VentsislavKostadinov/react-components-library.git"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && vite build",
+        "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+        "prepublishOnly": "npm run build:lib",
+        "lint": "oxlint",
+        "preview": "vite preview",
+        "storybook": "storybook dev -p 6006",
+        "build-storybook": "storybook build"
+    },
+    "peerDependencies": {
+        "@emotion/react": "^11.14.0",
+        "@emotion/styled": "^11.14.0",
+        "@mui/icons-material": "^9.0.0",
+        "@mui/material": "^9.0.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    },
+    "devDependencies": {
+        "@emotion/react": "^11.14.0",
+        "@emotion/styled": "^11.14.1",
+        "@mui/icons-material": "^9.6.0",
+        "@mui/material": "^9.6.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "@chromatic-com/storybook": "latest",
+        "@storybook/addon-a11y": "^11.1.0",
+        "@storybook/addon-docs": "^11.1.0",
+        "@storybook/addon-onboarding": "^11.1.0",
+        "@storybook/addon-vitest": "^11.1.0",
+        "@storybook/react-vite": "^11.1.0",
+        "@types/node": "^26.6.12",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "@types/styled-components": "^5.1.36",
+        "@vitejs/plugin-react": "^6.3.1",
+        "@vitest/browser-playwright": "latest",
+        "@vitest/coverage-v8": "latest",
+        "oxlint": "^1.98.0",
+        "playwright": "latest",
+        "prettier": "^3.10.3",
+        "storybook": "^11.1.0",
+        "styled-components": "^6.7.0",
+        "typescript": "~7.1.2",
+        "vite": "^8.4.5",
+        "vitest": "latest"
+    },
+    "lint-staged": {
+        "*.{js,ts,tsx}": [
+            "prettier --write",
+            "oxlint --fix"
+        ],
+        "*.{json,yaml,yml,html,css,md}": "prettier --write"
+    }
+}

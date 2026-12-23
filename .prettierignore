@@ -1,0 +1,7 @@
+node_modules
+# Ignore artifacts:
+build
+coverage
+# ignore component test reports
+work
+component-tests/*/reports
