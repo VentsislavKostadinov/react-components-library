@@ -1,4 +1,41 @@
-# React + TypeScript + Vite
+# React Components Library
+
+The library provides Material UI components `MUIInputField` and
+`MUIDebouncedInputField`, and a React-Bootstrap `BSInputField`. The previous
+`InputField` and `DebouncedInputField` exports remain available as deprecated
+aliases for the MUI components.
+
+Install the package's peer dependencies, including React-Bootstrap and Bootstrap.
+Import Bootstrap's stylesheet once in your application to style the Bootstrap
+components:
+
+```ts
+import 'bootstrap/dist/css/bootstrap.min.css'
+```
+
+`BSInputField` supports native input attributes, labels, required fields and
+validation messages. MUI-specific icon and clear-button props are not supported
+by the Bootstrap field. For `BSInputField`, an `id` links validation messages to
+the input; without one, validation messages are announced as alerts. All fields
+forward `id`, `className`, and `data-testid` to the input. Previously, the MUI
+fields applied `className` and `data-testid` to the surrounding wrapper.
+
+`useInputDebounce(value, delay)` returns the value after it stops changing for
+the specified delay, which defaults to 500 ms. It works with values of any type.
+
+## Development
+
+### Testing in another local repository
+
+The target repository must be a sibling folder of this one. From this
+repository, run:
+
+```powershell
+npm run test:local -- <other-repo-folder-name>
+```
+
+This builds and packs the library, then installs it in the target repository
+without saving the dependency. Run the command again after making changes.
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 

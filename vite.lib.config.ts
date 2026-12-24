@@ -5,6 +5,7 @@ const externals = [
     'react',
     'react-dom',
     'react/jsx-runtime',
+    /^react-bootstrap(\/|$)/,
     /^@mui\//,
     /^@emotion\//,
 ]

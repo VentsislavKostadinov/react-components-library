@@ -1,8 +1,8 @@
 import React from 'react'
 import type { SvgIconComponent } from '@mui/icons-material'
-import type { BaseProps } from '../../types/BaseProps'
+import type { WithBaseProps } from '../../../types/WithBaseProps'
 
-export type InputFieldProps = BaseProps &
+export type MUIInputFieldProps = WithBaseProps<
     React.InputHTMLAttributes<HTMLInputElement> & {
         error?: boolean
         errorText?: string
@@ -15,6 +15,7 @@ export type InputFieldProps = BaseProps &
         endIcon?: SvgIconComponent
         onEndIconClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
     }
+>
 
 export type InputContainerProps = {
     $error?: boolean
