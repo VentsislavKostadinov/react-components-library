@@ -1,21 +1,28 @@
 import React, { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import SearchIcon from '@mui/icons-material/Search'
-import { InputField } from './InputField'
+import { MUIInputField } from './MUIInputField'
 
 const meta = {
-    title: 'Components/InputField',
-    component: InputField,
+    title: 'Components/MUI/MUIInputField',
+    component: MUIInputField,
     tags: ['autodocs'],
     args: {
         label: 'Label',
     },
-} satisfies Meta<typeof InputField>
+} satisfies Meta<typeof MUIInputField>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+    args: {
+        id: 'mui-input',
+        className: 'custom-input',
+        'data-testid': 'mui-input',
+        placeholder: 'Type here',
+    },
+}
 
 export const Mandatory: Story = {
     args: { mandatory: true },
@@ -45,10 +52,10 @@ export const HiddenLabel: Story = {
     args: { showLabel: false, placeholder: 'Placeholder only' },
 }
 
-const ClearableExample = (args: React.ComponentProps<typeof InputField>) => {
+const ClearableExample = (args: React.ComponentProps<typeof MUIInputField>) => {
     const [value, setValue] = useState('Clear me')
     return (
-        <InputField
+        <MUIInputField
             {...args}
             value={value}
             onChange={(e) => setValue(e.target.value)}

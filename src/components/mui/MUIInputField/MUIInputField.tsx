@@ -1,13 +1,13 @@
-import React, { useState } from 'react'
+import React, { useId, useState } from 'react'
 import ClearIcon from '@mui/icons-material/Clear'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
 import IconButton from '@mui/material/IconButton'
 import InputAdornment from '@mui/material/InputAdornment'
 import TextField from '@mui/material/TextField'
-import type { InputFieldProps } from './InputField.types'
+import type { MUIInputFieldProps } from './MUIInputField.types'
 
-export const InputField = ({
+export const MUIInputField = ({
     error,
     errorText,
     clearInput,
@@ -21,11 +21,10 @@ export const InputField = ({
     mandatory,
     disabled,
     value,
-    className,
-    id,
-    'data-testid': dataTestId,
-    ...inputProps
-}: InputFieldProps) => {
+    ...rest
+}: MUIInputFieldProps) => {
+    const generatedId = useId()
+    const inputId = rest.id ?? generatedId
     const hasValue = value !== undefined && value !== null && value !== ''
     const showClear = Boolean(clearInput && hasValue && !disabled)
     const isPassword = type === 'password'
@@ -47,9 +46,7 @@ export const InputField = ({
 
     return (
         <TextField
-            id={id}
-            className={className}
-            data-testid={dataTestId}
+            id={inputId}
             label={showLabel ? label : undefined}
             value={value}
             onChange={onChange}
@@ -67,7 +64,8 @@ export const InputField = ({
                 },
                 htmlInput: {
                     'aria-label': label,
-                    ...inputProps,
+                    ...rest,
+                    id: inputId,
                     type: isPassword && showPassword ? 'text' : type,
                 },
                 input: {

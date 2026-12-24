@@ -1,7 +1,7 @@
 {
     "name": "@venk_pz/react-components-library",
     "version": "0.2.0",
-    "description": "Reusable React components built on Material UI",
+    "description": "Reusable React components built on Material UI and Bootstrap",
     "license": "MIT",
     "repository": {
         "type": "git",
@@ -40,15 +40,19 @@
         "@emotion/styled": "^11.14.0",
         "@mui/icons-material": "^9.0.0",
         "@mui/material": "^9.0.0",
+        "bootstrap": "^5.3.9",
         "react": "^19.0.0",
-        "react-dom": "^19.0.0"
+        "react-dom": "^19.0.0",
+        "react-bootstrap": "^2.10.10"
     },
     "devDependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
         "@mui/icons-material": "^9.6.0",
         "@mui/material": "^9.6.0",
+        "bootstrap": "^5.3.9",
         "react": "^19.3.1",
+        "react-bootstrap": "^2.10.10",
         "react-dom": "^19.3.1",
         "@chromatic-com/storybook": "latest",
         "@storybook/addon-a11y": "^11.1.0",
