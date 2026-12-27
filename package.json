@@ -1,6 +1,6 @@
 {
-    "name": "@venk_pz/react-components-library",
-    "version": "0.3.2",
+    "name": "@ventsislav_kostadinov/react-components-library",
+    "version": "0.4.0",
     "description": "Reusable React components built on Material UI and Bootstrap",
     "license": "MIT",
     "repository": {
