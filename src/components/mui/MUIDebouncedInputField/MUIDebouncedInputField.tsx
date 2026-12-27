@@ -12,11 +12,14 @@ export const MUIDebouncedInputField = ({
     ...rest
 }: MUIDebouncedInputFieldProps) => {
     const [localValue, setLocalValue] = useState<string>(value)
-    const debouncedValue = useDebouncedInputField<string>(localValue, delay)
+    const [previousValue, setPreviousValue] = useState<string>(value)
 
-    useEffect(() => {
+    if (value !== previousValue) {
+        setPreviousValue(value)
         setLocalValue(value)
-    }, [value])
+    }
+
+    const debouncedValue = useDebouncedInputField<string>(localValue, delay)
 
     useEffect(() => {
         onDebouncedValue(debouncedValue)
